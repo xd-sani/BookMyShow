@@ -1,9 +1,8 @@
-package com.cfs.bms.controller;
+package com.cfs.BookMyShow.controller;
 
-import com.cfs.bms.DTO.MovieDto;
-import com.cfs.bms.DTO.TheaterDto;
-import com.cfs.bms.Deleting.Reset;
-import com.cfs.bms.service.TheaterService;
+import com.cfs.BookMyShow.DTO.TheaterDto;
+import com.cfs.BookMyShow.Deleting.Reset;
+import com.cfs.BookMyShow.service.TheaterService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -24,7 +23,7 @@ public class TheaterController {
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleted(@PathVariable Long id){
         theaterService.delete(id);
-        reset.resetIds("theaters");
+        reset.resetIds("theater");
         return ResponseEntity.ok("Delete SucessFully");
     }
 }

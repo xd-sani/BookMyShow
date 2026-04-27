@@ -1,9 +1,9 @@
-package com.cfs.bms.service;
+package com.cfs.BookMyShow.service;
 
-import com.cfs.bms.DTO.TheaterDto;
-import com.cfs.bms.exception.ResourseNotFound;
-import com.cfs.bms.model.Theater;
-import com.cfs.bms.repositry.TheaterRepositry;
+import com.cfs.BookMyShow.DTO.TheaterDto;
+import com.cfs.BookMyShow.exception.ResourseNotFound;
+import com.cfs.BookMyShow.model.Theater;
+import com.cfs.BookMyShow.repositry.TheaterRepositry;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

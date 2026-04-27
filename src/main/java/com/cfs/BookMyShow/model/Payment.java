@@ -1,4 +1,4 @@
-package com.cfs.bms.model;
+package com.cfs.BookMyShow.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

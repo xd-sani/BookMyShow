@@ -1,16 +1,16 @@
-package com.cfs.bms.service;
+package com.cfs.BookMyShow.service;
 
-import com.cfs.bms.DTO.*;
-import com.cfs.bms.exception.SeatUnavailableException;
-import com.cfs.bms.model.*;
-import com.cfs.bms.repositry.Bookingrepo;
-import com.cfs.bms.repositry.ShowRepositry;
-import com.cfs.bms.repositry.ShowSeatRepositry;
+import com.cfs.BookMyShow.DTO.*;
+import com.cfs.BookMyShow.exception.SeatUnavailableException;
+import com.cfs.BookMyShow.model.*;
+import com.cfs.BookMyShow.repositry.Bookingrepo;
+import com.cfs.BookMyShow.repositry.ShowRepositry;
+import com.cfs.BookMyShow.repositry.ShowSeatRepositry;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.cfs.bms.model.User;
-import com.cfs.bms.exception.ResourseNotFound;
-import com.cfs.bms.repositry.UserRepo;
+import com.cfs.BookMyShow.model.User;
+import com.cfs.BookMyShow.exception.ResourseNotFound;
+import com.cfs.BookMyShow.repositry.UserRepo;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;

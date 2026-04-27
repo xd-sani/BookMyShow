@@ -1,4 +1,4 @@
-package com.cfs.bms;
+package com.cfs.BookMyShow;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

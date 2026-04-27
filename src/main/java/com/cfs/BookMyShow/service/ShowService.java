@@ -1,15 +1,15 @@
-package com.cfs.bms.service;
+package com.cfs.BookMyShow.service;
 
-import com.cfs.bms.DTO.*;
-import com.cfs.bms.exception.ResourseNotFound;
-import com.cfs.bms.model.Movie;
-import com.cfs.bms.model.Screen;
-import com.cfs.bms.model.Show;
-import com.cfs.bms.model.ShowSeat;
-import com.cfs.bms.repositry.MovieRepo;
-import com.cfs.bms.repositry.ScreenRepo;
-import com.cfs.bms.repositry.ShowRepositry;
-import com.cfs.bms.repositry.ShowSeatRepositry;
+import com.cfs.BookMyShow.DTO.*;
+import com.cfs.BookMyShow.exception.ResourseNotFound;
+import com.cfs.BookMyShow.model.Movie;
+import com.cfs.BookMyShow.model.Screen;
+import com.cfs.BookMyShow.model.Show;
+import com.cfs.BookMyShow.model.ShowSeat;
+import com.cfs.BookMyShow.repositry.MovieRepo;
+import com.cfs.BookMyShow.repositry.ScreenRepo;
+import com.cfs.BookMyShow.repositry.ShowRepositry;
+import com.cfs.BookMyShow.repositry.ShowSeatRepositry;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

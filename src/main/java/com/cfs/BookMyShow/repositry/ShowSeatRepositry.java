@@ -1,12 +1,9 @@
-package com.cfs.bms.repositry;
+package com.cfs.BookMyShow.repositry;
 
-import com.cfs.bms.model.Screen;
-import com.cfs.bms.model.Show;
-import com.cfs.bms.model.ShowSeat;
+import com.cfs.BookMyShow.model.ShowSeat;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository

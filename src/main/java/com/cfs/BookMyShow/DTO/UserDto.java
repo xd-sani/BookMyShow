@@ -1,4 +1,4 @@
-package com.cfs.bms.DTO;
+package com.cfs.BookMyShow.DTO;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

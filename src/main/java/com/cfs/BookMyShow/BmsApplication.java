@@ -1,4 +1,4 @@
-package com.cfs.bms;
+package com.cfs.BookMyShow;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

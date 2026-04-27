@@ -1,10 +1,10 @@
-package com.cfs.bms.repositry;
+package com.cfs.BookMyShow.repositry;
 
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.cfs.bms.model.User;
+import com.cfs.BookMyShow.model.User;
 
 public interface UserRepo extends JpaRepository<User,Long>{
     Optional<User> findById(Long id);

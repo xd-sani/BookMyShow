@@ -1,8 +1,9 @@
-package com.cfs.bms.controller;
+package com.cfs.BookMyShow.controller;
 
 
-import com.cfs.bms.DTO.MovieDto;
-import com.cfs.bms.service.MovieService;
+import com.cfs.BookMyShow.DTO.MovieDto;
+import com.cfs.BookMyShow.Deleting.Reset;
+import com.cfs.BookMyShow.service.MovieService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -12,11 +13,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/movies")
+@RequestMapping("/movies")
 public class MovieController {
     @Autowired
     private MovieService movieService;
-    @PostMapping
+    @Autowired
+    private Reset reset;
+    @PostMapping("/create")
     public ResponseEntity<MovieDto> createBooking(@Valid @RequestBody MovieDto movieDto) {
         return new ResponseEntity<>(movieService.createMovie(movieDto), HttpStatus.CREATED);
     }
@@ -28,8 +31,14 @@ public class MovieController {
     public ResponseEntity<List<MovieDto>> getAllMovies(){
         return ResponseEntity.ok (movieService.getAllMovies());
     }
-    @PostMapping("/{id}")
+    @PostMapping("/update/{id}")
     public ResponseEntity<MovieDto> updateMovie(@PathVariable Long id,@RequestBody MovieDto movieDto){
         return new ResponseEntity<>(movieService.updateMovie(id,movieDto),HttpStatus.CREATED);
+    }
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> deleteMovie(@PathVariable Long id){
+        movieService.delete(id);
+        reset.resetIds("movies");
+        return ResponseEntity.ok("Movie Deleted");
     }
 }

@@ -1,6 +1,6 @@
-package com.cfs.bms.repositry;
+package com.cfs.BookMyShow.repositry;
 
-import com.cfs.bms.model.Movie;
+import com.cfs.BookMyShow.model.Movie;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,7 +1,5 @@
-package com.cfs.bms.DTO;
+package com.cfs.BookMyShow.DTO;
 
-import com.cfs.bms.model.Show;
-import com.cfs.bms.model.Theater;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

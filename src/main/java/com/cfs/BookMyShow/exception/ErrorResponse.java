@@ -1,4 +1,4 @@
-package com.cfs.bms.exception;
+package com.cfs.BookMyShow.exception;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
