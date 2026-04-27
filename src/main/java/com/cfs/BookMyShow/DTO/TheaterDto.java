@@ -1,0 +1,17 @@
+package com.cfs.bms.DTO;
+
+import com.cfs.bms.model.Show;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class TheaterDto {
+    private Long id;
+    private String name;
+    private String address;
+    private Integer totalScreens;
+    private String city;
+}
