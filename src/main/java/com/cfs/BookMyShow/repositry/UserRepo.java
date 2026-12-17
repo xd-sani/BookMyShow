@@ -9,4 +9,5 @@ import com.cfs.BookMyShow.model.User;
 public interface UserRepo extends JpaRepository<User,Long>{
     Optional<User> findById(Long id);
     Optional<User> findByEmail(String email);
+    boolean existsByEmail(String email);
 }

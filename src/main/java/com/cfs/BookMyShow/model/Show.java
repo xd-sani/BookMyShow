@@ -2,15 +2,17 @@ package com.cfs.BookMyShow.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
 @Table(name = "shows")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Show {
@@ -21,10 +23,10 @@ public class Show {
     private LocalDateTime startTime;
     @Column(nullable = false)
     private LocalDateTime endTime;
-    @ManyToOne
-    @JoinColumn(name = "movie_title",nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "movie_id",nullable = false)
     private Movie movie;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "screen_id",nullable = false)
     private Screen screen;
     @OneToMany(mappedBy = "show",cascade = CascadeType.ALL)
