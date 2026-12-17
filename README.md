@@ -1,420 +1,491 @@
-# 🎬 BookMyShow – Spring Boot REST Project
+# 🎬 BookMyShow – Movie Ticket Booking REST API
 
-A production-style RESTful API built using **Spring Boot** to manage a movie ticket booking system with **MySQL** database, **JPA/Hibernate** ORM, and clean layered architecture.
+A Spring Boot RESTful backend application for managing a movie ticket booking system. The project follows a layered architecture and uses Spring Data JPA, Hibernate, and MySQL to manage movies, theatres, screens, shows, seats, users, bookings, and payments.
 
----
-
-## ✅ This Project Demonstrates
-
-* REST API design with Spring Boot
-* Full CRUD operations
-* Layered architecture (Controller → Service → Repository)
-* JPA/Hibernate entity relationships (`@OneToMany`, `@ManyToOne`)
-* Bean Validation with `@Valid`
-* HTTP status codes with `ResponseEntity`
-* `@RestController`, `@RequestMapping`, `@PathVariable`, `@RequestBody`
-* MySQL database integration
-* Lombok for boilerplate reduction
+It also implements secure authentication, seat availability management, transactional booking operations, and concurrency protection to prevent multiple users from booking the same seat.
 
 ---
 
-## 🚀 Tech Stack
+## 🚀 Features
 
-| Technology | Purpose |
-|---|---|
-| Java 17 | Core Language |
-| Spring Boot 4.0.5 | Framework |
-| Spring Data JPA | ORM / Database Layer |
-| Hibernate | JPA Implementation |
-| MySQL | Relational Database |
-| Lombok | Boilerplate Reduction |
-| Spring Validation | Input Validation |
-| Maven | Build Tool |
-| Postman | API Testing |
+### 🎥 Movie Management
+
+- Create, retrieve, update, delete, and search movies.
+- Search movies by language.
+- Input validation for movie details.
+
+### 🏟️ Theatre & Show Management
+
+- Manage theatres and retrieve theatres by city.
+- Create and retrieve shows.
+- Find shows by movie, screen, or search criteria.
+- Validate show timings.
+- Prevent overlapping shows on the same screen.
+- Automatically generate seat records for newly created shows.
+
+### 🎫 Booking Management
+
+- Book multiple seats for a particular show.
+- Validate seat availability before booking.
+- Prevent duplicate seat selection.
+- Verify that selected seats belong to the requested show.
+- Calculate the total booking amount.
+- Cancel bookings and release previously booked seats.
+- Prevent repeated cancellation of the same booking.
+
+### 💳 Payment Management
+
+- Create payment records associated with bookings.
+- Maintain payment status.
+- Update payment status when a booking is cancelled.
+
+### 👤 User Management
+
+- Register users.
+- Retrieve, update, and delete user records.
+- Store passwords securely using BCrypt.
+- Prevent password exposure through DTO responses.
+
+### 🔐 Security
+
+- Spring Security integration.
+- BCrypt password encoding.
+- Database-backed user authentication.
+- Configured administrator authentication.
+- Public access to selected movie, show, theatre, and registration endpoints.
+- Authentication required for protected operations.
+
+### ⚙️ Reliability & Validation
+
+- Transactional booking and cancellation operations.
+- Pessimistic database locking for seat booking.
+- Optimistic locking support using `@Version`.
+- Unique constraint on show-seat combinations.
+- Jakarta Bean Validation.
+- Centralized exception handling using `@RestControllerAdvice`.
 
 ---
 
-## 📂 Project Structure
+## 🛠️ Tech Stack
 
+| Technology         | Purpose                          |
+| ------------------ | -------------------------------- |
+| Java               | Core programming language        |
+| Spring Boot 4.0.5  | Backend framework                |
+| Spring Web         | REST API development             |
+| Spring Data JPA    | Database operations              |
+| Hibernate          | ORM implementation               |
+| MySQL              | Production database              |
+| H2 Database        | Integration testing              |
+| Spring Security    | Authentication and authorization |
+| BCrypt             | Password encryption              |
+| Jakarta Validation | Request validation               |
+| Lombok             | Boilerplate reduction            |
+| Maven              | Dependency and build management  |
+| JUnit 5            | Automated testing                |
+| MockMvc            | API and security testing         |
+| Postman            | API testing                      |
+
+---
+
+## 🏗️ Project Architecture
+
+The application follows a layered architecture:
+
+```text
+             Client (Postman / Frontend)
+                       |
+                       v
+             +-------------------+
+             |   Controller      |
+             |   REST Endpoints  |
+             +-------------------+
+                       |
+                       v
+             +-------------------+
+             |   Service Layer   |
+             | Business Logic    |
+             +-------------------+
+                       |
+                       v
+             +-------------------+
+             |   Repository      |
+             | Spring Data JPA   |
+             +-------------------+
+                       |
+                       v
+             +-------------------+
+             |   MySQL Database  |
+             +-------------------+
 ```
-com.cfs.BMS
+
+### Project Structure
+
+```text
+BookMyShow/
 │
-├── controller
-│     ├── MovieController.java
-│     ├── TheatreController.java
-│     ├── ShowController.java
-│     ├── BookingController.java
-│     └── UserController.java
+├── src/
+│   ├── main/
+│   │   ├── java/com/cfs/BookMyShow/
+│   │   │   │
+│   │   │   ├── Controller/
+│   │   │   ├── Service/
+│   │   │   ├── Repository/
+│   │   │   ├── Entity/
+│   │   │   ├── DTO/
+│   │   │   ├── Config/
+│   │   │   └── Exception/
+│   │   │
+│   │   └── resources/
+│   │       └── application.properties
+│   │
+│   └── test/Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   pom.xml
+        modified:   src/main/java/com/cfs/BookMyShow/DTO/BookingReqDto.java
+        modified:   src/main/java/com/cfs/BookMyShow/DTO/MovieDto.java
+        modified:   src/main/java/com/cfs/BookMyShow/DTO/ShowDto.java
+        modified:   src/main/java/com/cfs/BookMyShow/DTO/TheaterDto.java
+        modified:   src/main/java/com/cfs/BookMyShow/DTO/UserDto.java
+        deleted:    src/main/java/com/cfs/BookMyShow/Deleting/Reset.java
+        modified:   src/main/java/com/cfs/BookMyShow/controller/Bookingcontroller.java
+        modified:   src/main/java/com/cfs/BookMyShow/controller/MovieController.java
+        modified:   src/main/java/com/cfs/BookMyShow/controller/TheaterController.java
+        modified:   src/main/java/com/cfs/BookMyShow/exception/GlobalExceptionHandler.java
+        modified:   src/main/java/com/cfs/BookMyShow/model/Booking.java
+        modified:   src/main/java/com/cfs/BookMyShow/model/Movie.java
+        modified:   src/main/java/com/cfs/BookMyShow/model/Payment.java
+        modified:   src/main/java/com/cfs/BookMyShow/model/Screen.java
+        modified:   src/main/java/com/cfs/BookMyShow/model/Seat.java
+        modified:   src/main/java/com/cfs/BookMyShow/model/Show.java
+        modified:   src/main/java/com/cfs/BookMyShow/model/ShowSeat.java
+        modified:   src/main/java/com/cfs/BookMyShow/model/Theater.java
+        modified:   src/main/java/com/cfs/BookMyShow/model/User.java
+        modified:   src/main/java/com/cfs/BookMyShow/repositry/ShowRepositry.java
+        modified:   src/main/java/com/cfs/BookMyShow/repositry/ShowSeatRepositry.java
+        modified:   src/main/java/com/cfs/BookMyShow/repositry/UserRepo.java
+        modified:   src/main/java/com/cfs/BookMyShow/security/SecurityConfig.java
+        modified:   src/main/java/com/cfs/BookMyShow/service/BookingService.java
+        modified:   src/main/java/com/cfs/BookMyShow/service/MovieService.java
+        modified:   src/main/java/com/cfs/BookMyShow/service/ShowService.java
+        modified:   src/main/java/com/cfs/BookMyShow/service/TheaterService.java
+        modified:   src/main/java/com/cfs/BookMyShow/service/UserService.java
+        modified:   src/main/resources/application.properties
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        src/main/java/com/cfs/BookMyShow/controller/ShowController.java
+        src/main/java/com/cfs/BookMyShow/controller/UserController.java
+        src/test/java/com/cfs/BookMyShow/BookingAndShowIntegrationTest.java
+        src/test/java/com/cfs/BookMyShow/CrudAndSecurityIntegrationTest.java
+        src/test/resources/
+
+no changes added to commit (use "git add" and/or "git commit -a")
+PS C:\Users\sanik\OneDrive\Desktop\SPRING\BookMyShow> 
+
+│       ├── resources/
+│       │   └── application.properties
+│       └── java/
+│           └── Integration Tests
 │
-├── service
-│     ├── MovieService.java
-│     ├── TheatreService.java
-│     ├── ShowService.java
-│     ├── BookingService.java
-│     └── UserService.java
-│
-├── repository
-│     ├── MovieRepository.java
-│     ├── TheatreRepository.java
-│     ├── ShowRepository.java
-│     ├── BookingRepository.java
-│     └── UserRepository.java
-│
-├── entity
-│     ├── Movie.java
-│     ├── Theatre.java
-│     ├── Show.java
-│     ├── Booking.java
-│     ├── Seat.java
-│     └── User.java
-│
-└── BMSApplication.java
+├── pom.xml
+└── mvnw
 ```
 
 ---
 
-## 📘 Entity Diagrams
+## 🗄️ Database & Entity Relationships
 
-### 🎥 Movie
+The application uses JPA/Hibernate to manage entity relationships.
 
-```
-+---------------------------+
-|          Movie            |
-+---------------------------+
-| - id        : Long        |
-| - title     : String      |
-| - genre     : String      |
-| - language  : String      |
-| - duration  : int         |
-| - rating    : double      |
-+---------------------------+
-| + getId()                 |
-| + getTitle()              |
-| + getGenre()              |
-| + getLanguage()           |
-| + getDuration()           |
-| + getRating()             |
-+---------------------------+
-```
+Main entities include:
 
-### 🏟️ Theatre
+- **Movie** – Stores movie information.
+- **Theater** – Stores theatre information.
+- **Screen** – Represents screens inside theatres.
+- **Seat** – Represents physical seats.
+- **Show** – Connects a movie with a screen and show timings.
+- **ShowSeat** – Tracks seat availability for individual shows.
+- **User** – Stores registered user information.
+- **Booking** – Stores booking details and booking status.
+- **Payment** – Stores payment information associated with bookings.
 
-```
-+---------------------------+
-|         Theatre           |
-+---------------------------+
-| - id       : Long         |
-| - name     : String       |
-| - location : String       |
-| - city     : String       |
-| - seats    : List<Seat>   |
-+---------------------------+
-| + getId()                 |
-| + getName()               |
-| + getLocation()           |
-| + getCity()               |
-| + getSeats()              |
-+---------------------------+
-```
+### Booking Workflow
 
-### 🕐 Show
-
-```
-+-----------------------------+
-|            Show             |
-+-----------------------------+
-| - id        : Long          |
-| - movie     : Movie         |
-| - theatre   : Theatre       |
-| - showTime  : LocalDateTime |
-| - seats     : List<Seat>    |
-+-----------------------------+
-| + getId()                   |
-| + getMovie()                |
-| + getTheatre()              |
-| + getShowTime()             |
-| + getSeats()                |
-+-----------------------------+
+```text
+User
+ |
+ v
+Select Movie
+ |
+ v
+Select Show
+ |
+ v
+View Available Seats
+ |
+ v
+Select Seats
+ |
+ v
+Validate Seat Availability
+ |
+ v
+Lock Selected Seats
+ |
+ v
+Create Booking
+ |
+ v
+Create Payment Record
+ |
+ v
+Update Seats to BOOKED
+ |
+ v
+Booking Confirmed
 ```
 
-### 🎫 Booking
+### Seat Status
 
-```
-+---------------------------+
-|          Booking          |
-+---------------------------+
-| - id         : Long       |
-| - user       : User       |
-| - show       : Show       |
-| - seats      : List<Seat> |
-| - totalPrice : double     |
-| - status     : String     |
-+---------------------------+
-| + getId()                 |
-| + getUser()               |
-| + getShow()               |
-| + getSeats()              |
-| + getTotalPrice()         |
-| + getStatus()             |
-+---------------------------+
-```
+| Status    | Description                                   |
+| --------- | --------------------------------------------- |
+| AVAILABLE | Seat is available for booking                 |
+| BOOKED    | Seat has been booked                          |
+| CANCELLED | Cancellation-related status, where applicable |
+
+When a booking is cancelled, its seats are released and become available again.
 
 ---
 
-## 🏗️ System Architecture Diagram
+## 🔒 Concurrency Handling
 
-```
-Client (Postman / Frontend)
-           |
-           v
- +-------------------------+
- |      REST Controller    |  ← Handles HTTP Requests
- +-------------------------+
-           |
-           v
- +-------------------------+
- |      Service Layer      |  ← Business Logic
- +-------------------------+
-           |
-           v
- +-------------------------+
- |   Repository (JPA)      |  ← Data Access Layer
- +-------------------------+
-           |
-           v
- +-------------------------+
- |      MySQL Database     |  ← Persistent Storage
- +-------------------------+
-```
+One important feature of this project is preventing double booking.
+
+When multiple users attempt to book the same seat simultaneously:
+
+1. The application validates the requested seats.
+2. Pessimistic write locking is applied to the selected show seats.
+3. The application checks seat availability inside the transaction.
+4. Only one transaction can successfully book the same seat.
+5. Other conflicting booking attempts are rejected.
+
+Additional database protections include:
+
+- `@Version` for optimistic locking.
+- Unique constraint on `(show_id, seat_id)`.
+- Transactional booking and cancellation operations.
 
 ---
 
-## ⚙️ Setup & Installation
+## 🔐 Security Implementation
+
+The project uses Spring Security to protect API endpoints.
+
+Implemented security features:
+
+- BCrypt password encoding.
+- Database-backed user authentication.
+- Configured administrator authentication.
+- Public access to selected GET endpoints.
+- Public user registration.
+- Authentication for protected booking and mutation operations.
+- Password fields excluded from response DTOs.
+
+---
+
+## ⚙️ Installation & Setup
 
 ### Prerequisites
 
-* Java 17+
-* MySQL 8.0+
-* Maven 3.8+
+- Java 17 or later
+- MySQL 8.0+
+- Maven (or the included Maven Wrapper)
+- Postman
 
-### Steps
+### 1. Clone the Repository
 
-**1. Clone the repository**
 ```bash
 git clone https://github.com/xd-sani/BookMyShow.git
+
 cd BookMyShow
 ```
 
-**2. Create MySQL database**
+### 2. Create MySQL Database
+
 ```sql
-CREATE DATABASE bookmyshow;
+CREATE DATABASE bms_db;
 ```
 
-**3. Configure `application.properties`**
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/bookmyshow
-spring.datasource.username=your_username
-spring.datasource.password=your_password
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+### 3. Configure Environment Variables
+
+Configure your database credentials and administrator credentials using environment variables.
+
+Example for Windows PowerShell:
+
+```powershell
+$env:DB_URL="jdbc:mysql://localhost:3306/bms_db"
+$env:DB_USERNAME="your_username"
+$env:DB_PASSWORD="your_password"
+$env:ADMIN_USERNAME="admin"
+$env:ADMIN_PASSWORD="your_admin_password"
 ```
 
-**4. Run the application**
+Use the environment variable names configured in your `application.properties`.
+
+### 4. Run the Application
+
+Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Linux/macOS:
+
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Server starts at → `http://localhost:8080`
+The application starts at:
 
----
-
-## 🔄 API Endpoints
-
-### 1️⃣ Add Movie
-`POST /movies`
-
-Request Body:
-```json
-{
-  "title": "Inception",
-  "genre": "Sci-Fi",
-  "language": "English",
-  "duration": 148,
-  "rating": 8.8
-}
+```text
+http://localhost:8080
 ```
-Response: `201 CREATED`
 
 ---
 
-### 2️⃣ Get All Movies
-`GET /movies`
+## 🔄 REST API Endpoints
 
-Response: `200 OK`
+The following endpoints are implemented according to the current project implementation.
+
+### 🎥 Movie APIs
+
+| Method | Endpoint           | Description                 |
+| ------ | ------------------ | --------------------------- |
+| POST   | `/movies`          | Create a movie              |
+| GET    | `/movies`          | Retrieve movies             |
+| GET    | `/movies/{id}`     | Retrieve movie by ID        |
+| PUT    | `/movies/{id}`     | Update movie                |
+| DELETE | `/movies/{id}`     | Delete movie                |
+| GET    | `/movies/search`   | Search movies               |
+| GET    | `/movies/language` | Retrieve movies by language |
+
+### 🏟️ Theatre APIs
+
+| Method | Endpoint        | Description               |
+| ------ | --------------- | ------------------------- |
+| GET    | `/theater/{id}` | Retrieve theatre by ID    |
+| GET    | `/theater/all`  | Retrieve all theatres     |
+| GET    | `/theater/city` | Retrieve theatres by city |
+| PUT    | `/theater/{id}` | Update theatre            |
+
+### 🕐 Show APIs
+
+| Method | Endpoint                   | Description                        |
+| ------ | -------------------------- | ---------------------------------- |
+| POST   | `/shows/create`            | Create a show                      |
+| GET    | `/shows/all`               | Retrieve all shows                 |
+| GET    | `/shows/{id}`              | Retrieve show by ID                |
+| GET    | `/shows/movie/{movieId}`   | Retrieve shows by movie            |
+| GET    | `/shows/screen/{screenId}` | Retrieve shows by screen           |
+| GET    | `/shows/search`            | Search shows                       |
+| GET    | `/shows/date-range`        | Retrieve shows within a date range |
+
+### 🎫 Booking APIs
+
+| Method | Endpoint                  | Description               |
+| ------ | ------------------------- | ------------------------- |
+| POST   | `/bookings`               | Create a booking          |
+| GET    | `/bookings/{id}`          | Retrieve booking by ID    |
+| GET    | `/bookings/user/{userId}` | Retrieve bookings by user |
+| PUT    | `/bookings/{id}/cancel`   | Cancel a booking          |
+
+### 👤 User APIs
+
+| Method | Endpoint          | Description         |
+| ------ | ----------------- | ------------------- |
+| POST   | `/users/create`   | Register a user     |
+| POST   | `/users/register` | Register a user     |
+| GET    | `/users/{id}`     | Retrieve user by ID |
+| GET    | `/users/all`      | Retrieve all users  |
+| PUT    | `/users/{id}`     | Update user         |
+| DELETE | `/users/{id}`     | Delete user         |
+
+**Note:** Verify the exact HTTP methods and route mappings in the controllers before using these examples in Postman. Screen and Seat creation endpoints are not yet implemented.
 
 ---
 
-### 3️⃣ Get Movie By ID
-`GET /movies/{id}`
+## 🧪 Testing
 
-Example: `GET /movies/1`
+The project includes automated integration tests using JUnit 5, Spring Boot Test, MockMvc, and an H2 in-memory database.
 
-Response:
-* `200 OK` (if found)
-* `404 NOT FOUND` (if not found)
+### Test Coverage
 
----
+- Show creation and automatic seat generation.
+- Prevention of overlapping shows.
+- Successful booking and total price calculation.
+- Rejection of nonexistent seats.
+- Rejection of seats belonging to another show.
+- Prevention of already-booked seat selection.
+- Booking cancellation and seat release.
+- Prevention of repeated cancellation.
+- Concurrent booking protection.
+- CRUD persistence.
+- BCrypt password encoding and password masking.
+- Security configuration and request validation.
 
-### 4️⃣ Update Movie
-`PUT /movies/{id}`
+### Run Tests
 
-Request Body:
-```json
-{
-  "title": "Inception",
-  "genre": "Thriller",
-  "language": "English",
-  "duration": 148,
-  "rating": 9.0
-}
+```powershell
+.\mvnw.cmd test
 ```
-Response:
-* `200 OK`
-* `404 NOT FOUND`
+
+The integration tests use H2 in MySQL compatibility mode. Run additional tests against your actual MySQL database before deploying the application.
 
 ---
 
-### 5️⃣ Delete Movie
-`DELETE /movies/{id}`
+## 📊 HTTP Status Codes
 
-Example: `DELETE /movies/1`
-
-Response:
-* `204 NO CONTENT`
-* `404 NOT FOUND`
-
----
-
-### 6️⃣ Add Theatre
-`POST /theatres`
-
-Request Body:
-```json
-{
-  "name": "PVR Cinemas",
-  "location": "Salt Lake",
-  "city": "Kolkata"
-}
-```
-Response: `201 CREATED`
-
----
-
-### 7️⃣ Create Show
-`POST /shows`
-
-Request Body:
-```json
-{
-  "movieId": 1,
-  "theatreId": 1,
-  "showTime": "2025-08-15T18:30:00"
-}
-```
-Response: `201 CREATED`
-
----
-
-### 8️⃣ Book Tickets
-`POST /bookings`
-
-Request Body:
-```json
-{
-  "userId": 1,
-  "showId": 1,
-  "seatIds": [101, 102, 103]
-}
-```
-Response: `201 CREATED`
-
----
-
-### 9️⃣ Get Booking By ID
-`GET /bookings/{id}`
-
-Response:
-* `200 OK`
-* `404 NOT FOUND`
-
----
-
-### 🔟 Register User
-`POST /users/register`
-
-Request Body:
-```json
-{
-  "name": "Sani Khan",
-  "email": "sani@example.com",
-  "phone": "9876543210"
-}
-```
-Response: `201 CREATED`
-
----
-
-## 📊 HTTP Status Codes Used
-
-| Code | Meaning |
-|---|---|
-| `200` | OK – Success |
-| `201` | Created – Resource created |
-| `204` | No Content – Deleted successfully |
-| `400` | Bad Request – Validation failed |
-| `404` | Not Found – Resource missing |
-| `500` | Internal Server Error |
-
----
-
-## ⚠️ Important Notes
-
-* `spring.jpa.hibernate.ddl-auto=update` auto-creates tables from entities
-* Data **persists** across restarts (MySQL)
-* No authentication added yet
-* Validation via `@Valid` and `@NotBlank` / `@NotNull`
-
----
-
-## 🧠 Learning Outcomes
-
-After completing this project, you understand:
-
-* ✔️ How to build a layered Spring Boot REST API
-* ✔️ How JPA entities and relationships work (`@OneToMany`, `@ManyToOne`)
-* ✔️ How to connect Spring Boot to MySQL
-* ✔️ Difference between `PUT` (full update) and `PATCH` (partial update)
-* ✔️ How `@PathVariable` and `@RequestBody` work
-* ✔️ How `ResponseEntity` controls HTTP responses
-* ✔️ How to use Postman for API testing
-* ✔️ How Lombok reduces boilerplate code
+| Status Code                 | Meaning                               |
+| --------------------------- | ------------------------------------- |
+| `200 OK`                    | Request completed successfully        |
+| `201 CREATED`               | Resource created successfully         |
+| `204 NO CONTENT`            | Resource deleted successfully         |
+| `400 BAD REQUEST`           | Invalid request or validation failure |
+| `401 UNAUTHORIZED`          | Authentication required               |
+| `403 FORBIDDEN`             | Access denied                         |
+| `404 NOT FOUND`             | Requested resource not found          |
+| `500 INTERNAL SERVER ERROR` | Unexpected server error               |
 
 ---
 
 ## 🔮 Future Improvements
 
-* Add Spring Security (JWT Authentication)
-* Add Seat Locking (concurrency handling)
-* Add Payment Gateway Integration
-* Add DTO Layer (MapStruct)
-* Add Global Exception Handling (`@ControllerAdvice`)
-* Add Swagger / OpenAPI Documentation
-* Add Docker Support
-* Add Unit Tests (JUnit + Mockito)
+- JWT-based authentication and refresh tokens.
+- Screen and Seat management APIs.
+- Payment gateway integration.
+- Temporary seat reservation with expiration.
+- Redis-based distributed seat locking.
+- Swagger / OpenAPI documentation.
+- Docker and Docker Compose support.
+- CI/CD pipeline.
+- Production deployment and monitoring.
+- Additional MySQL concurrency and integration testing.
 
 ---
 
 ## 👨‍💻 Author
 
 **MD SANI KHAN**
-Java Developer | CSE – 3rd Year
+
+Java Developer | CSE – 4th Year
+
+GitHub: [https://github.com/xd-sani](https://github.com/xd-sani)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
